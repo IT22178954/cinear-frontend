@@ -64,7 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const sendBtn = document.getElementById('send-chat');
     const messagesContainer = document.getElementById('chat-messages');
     const typingIndicator = document.getElementById('typing-indicator');
-    const CHAT_ENDPOINT = 'https://x3czfl32-8000.asse.devtunnels.ms/chat';
+    const CHAT_ENDPOINT = 'https://qvgr7l2s-8000.asse.devtunnels.ms/chat';
 
     // 3. Functions
     const toggleChat = () => panel.classList.toggle('active');
