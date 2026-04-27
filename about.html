@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | CineAR</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/chatbot.css">
+    <!-- JS -->
+    <script src="js/script.js" defer></script>
+    <script src="js/advanced.js" defer></script>
+    <script src="js/chatbot.js" defer></script>
+    <style>
+        .page-header {
+            padding: 8rem 0 4rem;
+            text-align: center;
+            background: rgba(0,0,0,0.2);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .profile-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4rem;
+            margin-top: 4rem;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .profile-image {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--accent-1), var(--accent-2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            box-shadow: 0 0 40px rgba(92, 200, 255, 0.2);
+            flex-shrink: 0;
+            border: 4px solid var(--bg-glass);
+            overflow: hidden;
+        }
+
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-info h2 {
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-role {
+            font-size: 1.2rem;
+            color: var(--accent-1);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 2rem;
+        }
+
+        .skill-tag {
+            padding: 0.4rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .profile-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 2rem;
+            }
+            .skills-grid {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <h2 class="text-gradient">CineAR</h2>
+            </a>
+            <nav>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="domain.html">Domain</a></li>
+                    <li><a href="milestones.html">Milestones</a></li>
+                    <li><a href="documents.html">Documentation</a></li>
+                    <li><a href="about.html" class="active">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </nav>
+            <div class="nav-controls">
+                <button id="theme-toggle" aria-label="Toggle Theme">☀️</button>
+                
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container fade-up">
+            <h1>About <span class="text-gradient">The Team</span></h1>
+            <p style="max-width: 600px; margin: 0 auto; font-size: 1.2rem;">Meet the research group engineering the future of AR cinematography.</p>
+        </div>
+    </div>
+
+    <!-- Supervisors Section -->
+    <section style="padding-bottom: 2rem;">
+        <div class="container">
+            <h2 style="font-size: 2.5rem; margin-bottom: 2rem; text-align: center;">Supervisors</h2>
+            <div style="display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;">
+                
+                <div class="glass-panel tilt-card" style="text-align: center; padding: 2rem; width: 350px; display: flex; flex-direction: column; align-items: center;">
+                    <div class="profile-image" style="width: 180px; height: 180px; margin: 0 auto 1.5rem;">
+                        <img src="photos/Mr.D.C.%20Thanaweeraarachchi.png" alt="Mr. D.C. Thanaweeraarachchi">
+                    </div>
+                    <h3 style="color: var(--accent-1); margin-bottom: 0.5rem;">Mr. D.C. Thanaweeraarachchi</h3>
+                    <p style="font-size: 1rem; color: var(--text-secondary);">Supervisor</p>
+                </div>
+
+                <div class="glass-panel tilt-card" style="text-align: center; padding: 2rem; width: 350px; display: flex; flex-direction: column; align-items: center;">
+                    <div class="profile-image" style="width: 180px; height: 180px; margin: 0 auto 1.5rem;">
+                        <img src="photos/Mr.N.Nismi.jpeg" alt="Mr. N. Nismi">
+                    </div>
+                    <h3 style="color: var(--accent-1); margin-bottom: 0.5rem;">Mr. N. Nismi</h3>
+                    <p style="font-size: 1rem; color: var(--text-secondary);">Co-Supervisor</p>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section>
+        <div class="container">
+            <h2 style="font-size: 2.5rem; margin-bottom: 3rem; text-align: center;">Research Members</h2>
+            <div style="display: flex; flex-direction: column; gap: 3rem;">
+                
+                <!-- Member 1: Dassanayake B.A. (Primary) -->
+                <div class="glass-panel tilt-card profile-container fade-up" style="margin-top: 0; border-color: var(--accent-1); box-shadow: 0 0 30px rgba(255, 122, 61, 0.1);">
+                    <div class="profile-image">
+                        <img src="photos/Dassanayaka%20B.A..png" alt="Dassanayake B.A.">
+                    </div>
+                    <div class="profile-info">
+                        <h2>Dassanayake B.A.</h2>
+                        <div class="profile-role">IT22178954</div>
+                        <h3 style="color: var(--text-primary); margin-bottom: 1rem;">Template Guided AR Cinematography Coach</h3>
+                        <p>Develops the real-time execution engine, providing latency-free AR overlays, framing grids, and motion cues to physically guide creators through complex cinematic motions.</p>
+                        <div class="skills-grid">
+                            <div class="skill-tag">ARCore / ARKit</div>
+                            <div class="skill-tag">Unity 3D</div>
+                            <div class="skill-tag">Cinematography Theory</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Member 2: Perera M.N. -->
+                <div class="glass-panel tilt-card profile-container fade-up" style="margin-top: 0; opacity: 0.8;">
+                    <div class="profile-image" style="background: rgba(255,255,255,0.05); font-size: 3rem; color: var(--text-secondary);">
+                        PM
+                    </div>
+                    <div class="profile-info">
+                        <h2>Perera M.N.</h2>
+                        <div class="profile-role">IT22360014</div>
+                        <h3 style="color: var(--text-primary); margin-bottom: 1rem;">AI Shot List Generation and Storyboard Planning</h3>
+                        <p>Focuses on analyzing scene scripts using Natural Language Processing to automatically generate visual storyboards and precise shot lists.</p>
+                        <div class="skills-grid">
+                            <div class="skill-tag">Gen AI</div>
+                            <div class="skill-tag">NLP</div>
+                            <div class="skill-tag">Shot Planning</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Member 3: Fernando W.W.R.D. -->
+                <div class="glass-panel tilt-card profile-container fade-up" style="margin-top: 0; opacity: 0.8;">
+                    <div class="profile-image" style="background: rgba(255,255,255,0.05); font-size: 3rem; color: var(--text-secondary);">
+                        FW
+                    </div>
+                    <div class="profile-info">
+                        <h2>Fernando W.W.R.D.</h2>
+                        <div class="profile-role">IT22361554</div>
+                        <h3 style="color: var(--text-primary); margin-bottom: 1rem;">AI/AR Set Design and Pre-Production Planning</h3>
+                        <p>Specializes in AR pre-visualization, allowing creators to map physical spaces, place virtual props, and receive AI-driven lighting suggestions.</p>
+                        <div class="skills-grid">
+                            <div class="skill-tag">AR Foundation</div>
+                            <div class="skill-tag">Virtual Props</div>
+                            <div class="skill-tag">Set Design</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <h2 class="text-gradient" style="font-size: 1.5rem; margin-bottom: 0.5rem;">CineAR</h2>
+            <p>&copy; 2026 CineAR Research Project. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

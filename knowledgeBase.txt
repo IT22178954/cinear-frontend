@@ -1,0 +1,48 @@
+CineAR Project Knowledge Base
+
+1. OVERVIEW
+CineAR is an AI-enhanced Augmented Reality (AR) cinematography toolkit designed for novice mobile creators and independent filmmakers. It bridges the gap between vision and execution using intelligent planning and real-time guidance.
+
+2. RESEARCH PROBLEM
+Independent creators often struggle with cinematic shot execution due to a lack of professional expertise in framing, camera movement, and technical settings. Traditional learning curves are steep, and current mobile apps lack intelligent, real-time guidance based on pre-planned storyboards.
+
+3. RESEARCH COMPONENTS
+Component 1: Perera M.N. (IT22360014)
+- Title: AI-Driven Shot List Generation & Planning
+- Focus: Converts scripts or scene text into storyboard frames and intelligent shot lists using NLP scene analysis and shot derivation models.
+
+Component 2: Fernando W.W.R.D. (IT22361554)
+- Title: AI-Assisted AR Set Design & Pre-Visualization
+- Focus: Integrates AI and AR to pre-plan and visualize production sets with virtual props, lighting, and AI-generated backgrounds.
+
+Component 3: Dassanayake B.A. (IT22178954)
+- Title: Template Guided AR Cinematography Coach for Shot Execution
+- Focus: A real-time execution engine providing AR overlays, framing grids, bounding boxes, direction arrows, and motion cues to guide complex cinematic shots. Features include record-review-retake support and automated shot score feedback.
+
+4. METHODOLOGY & WORKFLOW
+Script Input → NLP Analysis → AI Storyboard → Shot List → Set Design → AR Recording (with live guidance) → Review & Evaluation.
+
+5. TECHNOLOGIES
+- Unity & AR Foundation (ARCore/ARKit)
+- AI: NLP for script analysis, Generative AI for storyboarding
+- Frontend: HTML5, CSS3 (Vanilla), JavaScript
+- Mobile tracking and real-time sensor fusion
+
+6. EVALUATION & TESTING
+- User-based prototype testing with 15–20 novice creators.
+- Key Metrics: 25%+ expected retake reduction, 30 FPS real-time guidance target, 85% framing accuracy, and 40% improvement in user confidence.
+- Methods: Comparative analysis of manual vs. AR-guided filming.
+
+7. CINEMATOGRAPHY CONCEPTS (AR COACHING)
+- Rule of Thirds: A 3x3 grid for balanced composition.
+- Framing: Corner brackets and subject alignment markers.
+- Shot Types: Extreme Close Up, Close Up, Medium Shot, Long Shot, Wide Shot.
+- Motion Cues: Pan Left/Right, Tilt Up/Down, Dolly In/Out, Truck Left/Right.
+- AR Feedback: "Align Subject", "Pan Left", "Shot Score".
+
+8. TEAM & SUPERVISION
+- Team: Perera M.N., Fernando W.W.R.D., Dassanayake B.A.
+- Supervisors: Mr. D.C. Thanaweeraarachchi, Mr. N. Nismi.
+
+9. DOCUMENTATION
+Available documents: Project Proposal, Project Charter, Logbooks, Research Paper, Final Group Report, Individual Reports, and Presentation Slides.

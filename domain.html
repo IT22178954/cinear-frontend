@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Domain | CineAR</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/chatbot.css">
+    <!-- JS -->
+    <script src="js/script.js" defer></script>
+    <script src="js/advanced.js" defer></script>
+    <script src="js/chatbot.js" defer></script>
+    <style>
+        .page-header {
+            padding: 10rem 0 6rem;
+        }
+
+        /* Horizontal Scroll for Methodology */
+        .methodology-scroll-container {
+            display: flex;
+            overflow-x: auto;
+            gap: 2rem;
+            padding: 2rem 0 4rem 0;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none; /* Firefox */
+        }
+        .methodology-scroll-container::-webkit-scrollbar {
+            display: none; /* Chrome/Safari */
+        }
+        
+        .method-card {
+            min-width: 350px;
+            scroll-snap-align: center;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .step-number {
+            font-size: 4rem;
+            font-family: 'Outfit';
+            font-weight: 800;
+            color: var(--border-color);
+            position: absolute;
+            top: -20px;
+            right: 20px;
+            z-index: -1;
+            transition: color 0.3s;
+        }
+        .tilt-card:hover .step-number {
+            color: rgba(92, 200, 255, 0.2);
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .tech-card {
+            text-align: center;
+            padding: 2rem 1.5rem;
+        }
+        .tech-card h4 {
+            color: var(--accent-1);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo tilt-card">
+                <h2 class="text-gradient">CineAR</h2>
+            </a>
+            <nav>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="domain.html" class="active">Domain</a></li>
+                    <li><a href="milestones.html">Milestones</a></li>
+                    <li><a href="documents.html">Documentation</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </nav>
+            <div class="nav-controls">
+                <button id="theme-toggle" aria-label="Toggle Theme" class="tilt-card">☀️</button>
+                
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <div class="page-header container fade-up">
+        <h1 style="font-size: 5rem; margin-bottom: 1rem;">Research <span class="text-gradient">Domain.</span></h1>
+        <p style="max-width: 600px; font-size: 1.3rem;">Deconstructing previous limitations and forging the technological blueprint for modern AR cinematography.</p>
+    </div>
+
+    <!-- Domain Bento Grid -->
+    <section style="padding-top: 0;">
+        <div class="container">
+            <div class="bento-grid fade-up">
+                
+                <div class="glass-panel tilt-card bento-item bento-span-2" style="background: rgba(30,40,60,0.3);">
+                    <h3 style="color: var(--accent-1); margin-bottom: 1rem;">Literature Survey</h3>
+                    <p>Current mobile video creation tools natively lack spatial awareness. While stabilizers reduce physical shake, they offer zero guidance on composition. Our extensive research concludes novice creators struggle fundamentally with framing, pacing, and executing complex cinematic motions.</p>
+                </div>
+
+                <div class="glass-panel tilt-card bento-item bento-span-2">
+                    <h3 style="color: var(--accent-2); margin-bottom: 1rem;">Research Gap</h3>
+                    <p>There exists a massive void bridging the gap between amateur recording and professional cinematographic intent. Mainstream AR applications map environments for games, but none utilize tracking to physically guide a creator’s camera trajectory or assist in pre-production set design.</p>
+                </div>
+
+                <div class="glass-panel tilt-card bento-item bento-span-4" style="border-left: 4px solid var(--accent-1);">
+                    <h3 class="text-gradient" style="font-size: 2rem;">Research Problem</h3>
+                    <p style="font-size: 1.2rem; margin-top: 1rem;">Novice mobile content creators struggle to plan, visualize, and execute cinematic shots because current mobile camera tools do not provide structured film grammar, AI-assisted planning, or real-time AR guidance.</p>
+                </div>
+
+                <div class="glass-panel tilt-card bento-item bento-span-4">
+                    <h3 style="color: #b366ff; margin-bottom: 1rem; font-size: 2rem;">Research Objectives</h3>
+                    <ul style="font-size: 1.1rem; line-height: 1.6; padding-left: 1.5rem; color: var(--text-color);">
+                        <li style="margin-bottom: 0.5rem;"><strong>AI Planning:</strong> Generate storyboards and linked shot lists from script or scene text.</li>
+                        <li style="margin-bottom: 0.5rem;"><strong>AR Set Design:</strong> Support pre-production planning using virtual props, lighting, and AI background suggestions.</li>
+                        <li style="margin-bottom: 0.5rem;"><strong>AR Shot Execution:</strong> Provide real-time overlays, framing grids, and motion cues for accurate filming.</li>
+                        <li style="margin-bottom: 0.5rem;"><strong>Evaluation and Learning:</strong> Measure retakes, shot accuracy, time-to-acceptance, usability, workload, and confidence improvement.</li>
+                        <li><strong>Platform and Privacy:</strong> Support mobile-first execution with local AR guidance and optional evaluation logging.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Horizontal Methodology Hijack -->
+    <section>
+        <div class="container fade-up">
+            <h2 style="font-size: 3rem;">Methodology Pipeline</h2>
+            <p>An iterative architecture integrating rigorous Human-Computer Interaction protocols across AI and AR.</p>
+            
+            <div class="methodology-scroll-container pb-4">
+                
+                <div class="glass-panel tilt-card method-card">
+                    <div class="step-number">01</div>
+                    <h3 style="margin-bottom: 1rem;">AI Shot Planning</h3>
+                    <p>Natural Language Processing models analyze scene scripts to automatically generate visual storyboards and precise shot lists.</p>
+                </div>
+
+                <div class="glass-panel tilt-card method-card">
+                    <div class="step-number">02</div>
+                    <h3 style="margin-bottom: 1rem;">AR Pre-Visualization</h3>
+                    <p>Creators map their physical space and place virtual props and lighting setups to block out the scene before recording.</p>
+                </div>
+
+                <div class="glass-panel tilt-card method-card">
+                    <div class="step-number">03</div>
+                    <h3 style="margin-bottom: 1rem;">AR Guided Execution</h3>
+                    <p>Mathematical trajectories of cinematic shots are anchored in physical space via ARCore/ARKit, providing latency-free motion cues.</p>
+                </div>
+
+                <div class="glass-panel tilt-card method-card">
+                    <div class="step-number">04</div>
+                    <h3 style="margin-bottom: 1rem;">Review & Feedback</h3>
+                    <p>Automated evaluation algorithms score the user's framing and motion accuracy, enabling a learn-by-doing review loop.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Technologies Grid -->
+    <section style="padding-top: 0;">
+        <div class="container fade-up">
+            <h2 style="font-size: 3rem;">Tech Stack</h2>
+            <div class="tech-grid">
+                <div class="glass-panel tilt-card tech-card">
+                    <h4>Unity 3D</h4>
+                    <p>Engine & Volumetric Rendering</p>
+                </div>
+                <div class="glass-panel tilt-card tech-card">
+                    <h4>AR Foundation</h4>
+                    <p>Core Spatial Tracking API</p>
+                </div>
+                <div class="glass-panel tilt-card tech-card">
+                    <h4>Gen AI Models</h4>
+                    <p>Storyboard Generation</p>
+                </div>
+                <div class="glass-panel tilt-card tech-card">
+                    <h4>Cloud AI Processing</h4>
+                    <p>Backend Analysis & Logic</p>
+                </div>
+                <div class="glass-panel tilt-card tech-card">
+                    <h4>SwiftUI / Kotlin</h4>
+                    <p>Mobile App Interfaces</p>
+                </div>
+                <div class="glass-panel tilt-card tech-card">
+                    <h4>HTML/CSS/JS</h4>
+                    <p>Project Web Presentation</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <h2 class="text-gradient" style="font-size: 1.5rem; margin-bottom: 0.5rem;">CineAR</h2>
+            <p>&copy; 2026 CineAR Advanced Research Project.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

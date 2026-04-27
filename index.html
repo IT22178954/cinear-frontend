@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineAR | AI-Enhanced AR Cinematography Toolkit</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/chatbot.css">
+    <!-- JS -->
+    <script src="js/script.js" defer></script>
+    <script src="js/advanced.js" defer></script>
+    <script src="js/chatbot.js" defer></script>
+    <style>
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(circle at center, rgba(92, 200, 255, 0.05) 0%, transparent 70%);
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            margin-bottom: 1.5rem;
+            line-height: 1;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 800px;
+            margin: 0 auto 2.5rem;
+            color: var(--text-secondary);
+        }
+
+        /* Pipeline Styles */
+        .pipeline-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 4rem 0;
+            position: relative;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .pipeline-node {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 2;
+            position: relative;
+        }
+
+        .node-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .node-icon svg {
+            width: 35px;
+            height: 35px;
+            fill: var(--accent-1);
+        }
+
+        .pipeline-node:hover .node-icon {
+            border-color: var(--accent-1);
+            box-shadow: 0 0 20px rgba(92, 200, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .node-label {
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .pipeline-arrow {
+            position: absolute;
+            top: 40px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+            opacity: 0.2;
+            z-index: 1;
+        }
+
+        /* Component Card Styles */
+        .component-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .component-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 40px 10px 40px 10px;
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .component-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--card-accent), transparent);
+            opacity: 0.5;
+        }
+
+        .component-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: var(--card-accent);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px var(--card-accent-alpha);
+        }
+
+        .component-card.comp-inactive {
+            opacity: 0.6;
+            cursor: pointer;
+        }
+
+        .component-card.comp-inactive:hover {
+            transform: none !important;
+            box-shadow: none !important;
+            border-color: rgba(255, 255, 255, 0.1) !important;
+        }
+
+        .component-card.pop-target {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .component-card.highlighted {
+            transform: translateY(-25px) scale(1.08) !important;
+            border-color: #FF7A3D !important;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(255, 122, 61, 0.5) !important;
+            z-index: 10;
+        }
+
+        .comp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .comp-num {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: var(--card-accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .comp-member {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+
+        .comp-id {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-family: monospace;
+        }
+
+        .comp-title {
+            font-size: 1.4rem;
+            margin: 1rem 0;
+            line-height: 1.3;
+        }
+
+        .comp-desc {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .comp-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: auto;
+            margin-bottom: 2rem;
+        }
+
+        .comp-tag {
+            font-size: 0.75rem;
+            padding: 0.3rem 0.8rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: var(--text-secondary);
+        }
+
+        .comp-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn-preview {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .btn-preview:hover {
+            background: var(--card-accent);
+            color: #000;
+            transform: rotate(15deg);
+        }
+
+        @media (max-width: 1000px) {
+            .pipeline-arrow {
+                display: none;
+            }
+
+            .pipeline-container {
+                justify-content: center;
+                gap: 3rem;
+            }
+        }
+
+        /* Video Modal Styles */
+        .video-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .video-modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            position: relative;
+            width: 90%;
+            max-width: 400px;
+            /* Vertical video focus */
+            aspect-ratio: 9/16;
+            background: #000;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(255, 122, 61, 0.3);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: -50px;
+            right: 0;
+            color: #fff;
+            font-size: 2rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .video-modal iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header / Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <h2 class="text-gradient">CineAR</h2>
+            </a>
+            <nav>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="domain.html">Domain</a></li>
+                    <li><a href="milestones.html">Milestones</a></li>
+                    <li><a href="documents.html">Documentation</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </nav>
+            <div class="nav-controls">
+                <button id="theme-toggle" aria-label="Toggle Theme">☀️</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section (Professional Camera HUD View) -->
+    <section class="hero" id="hero-view" style="position: relative; overflow: hidden; height: 100vh; background: #05080a;">
+        <!-- [Layer 0] Live Camera Background -->
+        <div id="camera-bg" style="position: absolute; inset: 0; z-index: 0; display: none;">
+            <video id="webcam-video" autoplay playsinline style="width: 100%; height: 100%; object-fit: cover; opacity: 0.5; filter: contrast(1.1) brightness(0.85);"></video>
+            <div style="position: absolute; inset: 0; background: rgba(0,0,0,0.45);"></div>
+        </div>
+
+        <!-- [Layer 1] Camera Viewfinder HUD Layers (Subtle Cyan/White) -->
+        <div class="hud-overlay" style="position: absolute; inset: 0; pointer-events: none; z-index: 1;">
+            <!-- DSLR Grid (Rule of Thirds) -->
+            <div class="camera-grid" style="position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 1fr 1fr 1fr; opacity: 0.2;">
+                <div style="border-right: 0.5px solid #fff; border-bottom: 0.5px solid #fff;"></div>
+                <div style="border-right: 0.5px solid #fff; border-bottom: 0.5px solid #fff;"></div>
+                <div style="border-bottom: 0.5px solid #fff;"></div>
+                <div style="border-right: 0.5px solid #fff; border-bottom: 0.5px solid #fff;"></div>
+                <div style="border-right: 0.5px solid #fff; border-bottom: 0.5px solid #fff;"></div>
+                <div style="border-bottom: 0.5px solid #fff;"></div>
+                <div style="border-right: 0.5px solid #fff;"></div>
+                <div style="border-right: 0.5px solid #fff;"></div>
+                <div></div>
+            </div>
+
+            <!-- Corner Framing Brackets -->
+            <div style="position: absolute; top: 40px; left: 40px; width: 60px; height: 60px; border-top: 1px solid #fff; border-left: 1px solid #fff; opacity: 0.3;"></div>
+            <div style="position: absolute; top: 40px; right: 40px; width: 60px; height: 60px; border-top: 1px solid #fff; border-right: 1px solid #fff; opacity: 0.3;"></div>
+            <div style="position: absolute; bottom: 40px; left: 40px; width: 60px; height: 60px; border-bottom: 1px solid #fff; border-left: 1px solid #fff; opacity: 0.3;"></div>
+            <div style="position: absolute; bottom: 40px; right: 40px; width: 60px; height: 60px; border-bottom: 1px solid #fff; border-right: 1px solid #fff; opacity: 0.3;"></div>
+
+            <!-- Center Focus Reticle -->
+            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 100px; height: 100px; z-index: 5; opacity: 0.7;">
+                <div style="position: absolute; inset: 0; border: 1px solid rgba(255,255,255,0.4); border-radius: 50%;"></div>
+                <div style="position: absolute; top: 50%; left: 0; width: 100%; height: 1px; background: rgba(255,255,255,0.4);"></div>
+                <div style="position: absolute; left: 50%; top: 0; width: 1px; height: 100%; background: rgba(255,255,255,0.4);"></div>
+                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 4px; height: 4px; background: #fff; border-radius: 50%; box-shadow: 0 0 5px #fff;"></div>
+            </div>
+
+            <!-- Top HUD: REC, Timer, Battery -->
+            <div style="position: absolute; top: 30px; left: 80px; display: flex; align-items: center; gap: 15px;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <div style="width: 10px; height: 10px; background: #ff4444; border-radius: 50%; animation: blink 1s infinite;"></div>
+                    <span style="color: #fff; font-family: monospace; font-size: 0.9rem; font-weight: 700; letter-spacing: 1px;">REC</span>
+                </div>
+                <span style="color: #fff; font-family: monospace; font-size: 0.9rem; opacity: 0.9;">00:00:20</span>
+            </div>
+
+            <div style="position: absolute; top: 30px; right: 80px; display: flex; align-items: center; gap: 15px; font-family: monospace; font-size: 0.8rem; color: #fff; opacity: 0.9;">
+                <div style="display: flex; align-items: center; gap: 5px;">
+                    <svg style="width: 20px; height: 10px; fill: none; stroke: currentColor;" viewBox="0 0 24 12"><rect x="1" y="1" width="18" height="10" rx="1"/><path d="M21,3 L21,9" stroke-linecap="round"/></svg>
+                    <span>82%</span>
+                </div>
+            </div>
+
+            <!-- Left HUD: Camera Mode Selector -->
+            <div style="position: absolute; top: 50%; left: 30px; transform: translateY(-50%); display: flex; flex-direction: column; gap: 12px; font-family: monospace; font-size: 0.75rem; color: #fff; opacity: 0.5;">
+                <span>DMK</span>
+                <span>HD</span>
+                <span style="opacity: 1; font-weight: 800; color: #00f2ff; text-shadow: 0 0 10px rgba(0, 242, 255, 0.5);">4K</span>
+                <span>8K</span>
+            </div>
+
+            <!-- Histogram Overlay (Top Right) -->
+            <div style="position: absolute; top: 280px; right: 80px; width: 100px; height: 40px; border-bottom: 1px solid rgba(255,255,255,0.3); border-left: 1px solid rgba(255,255,255,0.3); opacity: 0.6;">
+                <svg width="100%" height="100%" viewBox="0 0 100 40" preserveAspectRatio="none">
+                    <path d="M0,40 Q10,10 20,30 T40,15 T60,25 T80,10 T100,35 L100,40 L0,40 Z" fill="none" stroke="#fff" stroke-width="0.5" />
+                </svg>
+            </div>
+
+            <!-- Right HUD: Audio Levels -->
+            <div style="position: absolute; top: 50%; right: 30px; transform: translateY(-50%); display: flex; align-items: flex-end; gap: 6px;">
+                <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                    <div style="display: flex; flex-direction: column-reverse; height: 120px; width: 4px; background: rgba(255,255,255,0.1); border-radius: 1px; overflow: hidden;">
+                        <div style="width: 100%; background: #00f2ff; height: 60%; animation: audio-bounce 0.8s infinite alternate;"></div>
+                    </div>
+                    <span style="font-size: 0.5rem; color: #fff; opacity: 0.4; font-family: monospace;">L</span>
+                </div>
+                <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                    <div style="display: flex; flex-direction: column-reverse; height: 120px; width: 4px; background: rgba(255,255,255,0.1); border-radius: 1px; overflow: hidden;">
+                        <div style="width: 100%; background: #00f2ff; height: 45%; animation: audio-bounce 1.2s infinite alternate;"></div>
+                    </div>
+                    <span style="font-size: 0.5rem; color: #fff; opacity: 0.4; font-family: monospace;">R</span>
+                </div>
+            </div>
+
+            <!-- Left HUD: Camera Tracking Box -->
+            <div style="position: absolute; top: 30%; left: 100px; width: 220px; height: 140px; border: 0.5px solid rgba(0, 242, 255, 0.4); border-radius: 2px; opacity: 0.8;">
+                <div style="position: absolute; top: -1px; left: -1px; width: 10px; height: 10px; border-top: 1.5px solid #00f2ff; border-left: 1.5px solid #00f2ff;"></div>
+                <div style="position: absolute; top: -1px; right: -1px; width: 10px; height: 10px; border-top: 1.5px solid #00f2ff; border-right: 1.5px solid #00f2ff;"></div>
+                <div style="position: absolute; bottom: -1px; left: -1px; width: 10px; height: 10px; border-bottom: 1.5px solid #00f2ff; border-left: 1.5px solid #00f2ff;"></div>
+                <div style="position: absolute; bottom: -1px; right: -1px; width: 10px; height: 10px; border-bottom: 1.5px solid #00f2ff; border-right: 1.5px solid #00f2ff;"></div>
+                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 20px; height: 20px; border: 0.5px solid #00f2ff;"></div>
+                <div style="position: absolute; top: -22px; left: 0; color: #00f2ff; font-family: monospace; font-size: 0.6rem; letter-spacing: 1px;">ID: SUBJ_01 | TRACKING</div>
+                <div style="position: absolute; top: 0; left: 0; width: 100%; height: 1px; background: rgba(0, 242, 255, 0.4); animation: scan-line 3s linear infinite;"></div>
+            </div>
+
+            <!-- Bottom HUD: Camera Settings -->
+            <div style="position: absolute; bottom: 30px; left: 80px; display: flex; align-items: center; gap: 25px; font-family: monospace; font-size: 0.8rem; color: #fff; opacity: 0.9;">
+                <span>FPS 60</span>
+                <span>AF-C</span>
+            </div>
+
+            <!-- Exposure Bar -->
+            <div style="position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); text-align: center;">
+                <div style="display: flex; gap: 12px; font-family: monospace; font-size: 0.65rem; color: #fff; opacity: 0.6; margin-bottom: 6px;">
+                    <span>-3</span><span>-2</span><span>-1</span><span style="opacity: 1; color: #00f2ff; font-weight: 900;">0</span><span>+1</span><span>+2</span><span>+3</span>
+                </div>
+                <div style="width: 140px; height: 1px; background: rgba(255,255,255,0.3); position: relative; margin: 0 auto; display: flex; justify-content: space-between; align-items: center;">
+                    <div style="width: 1px; height: 3px; background: #fff;"></div>
+                    <div style="width: 1px; height: 3px; background: #fff;"></div>
+                    <div style="width: 1px; height: 3px; background: #fff;"></div>
+                    <div style="width: 1px; height: 8px; background: #00f2ff; position: absolute; left: 50%; transform: translateX(-50%);"></div>
+                    <div style="width: 1px; height: 3px; background: #fff;"></div>
+                    <div style="width: 1px; height: 3px; background: #fff;"></div>
+                    <div style="width: 1px; height: 3px; background: #fff;"></div>
+                </div>
+            </div>
+
+            <div style="position: absolute; bottom: 30px; right: 80px; display: flex; align-items: center; gap: 20px; font-family: monospace; font-size: 0.8rem; color: #fff; opacity: 0.9;">
+                <span>F4.7</span>
+                <span>AUTO ISO</span>
+            </div>
+
+            <!-- [Layer 2] AR Guidance Overlays (Orange Layer) -->
+            <div class="ar-hud-layer" style="position: absolute; inset: 0; pointer-events: none; z-index: 2;">
+                <!-- Status -->
+                <div style="position: absolute; top: 120px; right: 80px; text-align: right;">
+                    <div style="background: rgba(0,0,0,0.6); padding: 5px 12px; border: 1px solid #FF7A3D; border-radius: 4px; margin-bottom: 10px;">
+                        <span style="color: #FF7A3D; font-family: monospace; font-size: 0.7rem; font-weight: 800;">AR GUIDANCE ACTIVE</span>
+                    </div>
+                    <div style="background: rgba(0,0,0,0.6); padding: 10px 15px; border: 1px solid #FF7A3D; border-radius: 4px;">
+                        <span style="color: #fff; font-size: 0.7rem; display: block; opacity: 0.7; font-family: 'Outfit';">SHOT TYPE</span>
+                        <span style="color: #FF7A3D; font-size: 1.1rem; font-weight: 800; font-family: 'Outfit';">PAN LEFT</span>
+                    </div>
+                </div>
+
+                <!-- Alignment Dot -->
+                <div style="position: absolute; top: 25%; left: 65%; transform: translate(-50%, -50%); z-index: 10;">
+                    <div style="width: 12px; height: 12px; background: #FF7A3D; border-radius: 50%; box-shadow: 0 0 15px #FF7A3D; animation: pulse-bracket 1.5s infinite;"></div>
+                    <div style="position: absolute; top: 20px; left: -40px; width: 120px; text-align: center; color: #FF7A3D; font-family: monospace; font-size: 0.65rem; font-weight: 800; background: rgba(0,0,0,0.7); padding: 3px; border: 0.5px solid #FF7A3D; border-radius: 2px;">ALIGN SUBJECT [+]</div>
+                </div>
+
+                <!-- Motion Cue -->
+                <div style="position: absolute; bottom: 120px; right: 80px; text-align: right;">
+                    <div style="color: #FF7A3D; font-size: 0.8rem; font-family: monospace; font-weight: 800; margin-bottom: 5px; text-shadow: 0 0 10px rgba(255, 122, 61, 0.5);">← PAN LEFT</div>
+                    <div style="display: flex; gap: 4px; justify-content: flex-end;">
+                        <div style="width: 25px; height: 4px; background: #FF7A3D; border-radius: 2px;"></div>
+                        <div style="width: 25px; height: 4px; background: #FF7A3D; border-radius: 2px; opacity: 0.6;"></div>
+                        <div style="width: 25px; height: 4px; background: #FF7A3D; border-radius: 2px; opacity: 0.3;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Floating Depth Dots -->
+            <div class="hud-particles" id="hud-particles"></div>
+        </div>
+
+        <!-- [Layer 3] Hero Content (Text Layer) -->
+        <div class="container" style="position: relative; z-index: 10; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+            <div class="fade-up">
+                <h1 style="font-size: clamp(3rem, 8vw, 6rem); text-shadow: 0 0 40px rgba(0, 0, 0, 0.9); margin-bottom: 1.5rem;">The Future of <span class="text-gradient">Mobile Cinematography</span></h1>
+                <p style="font-size: 1.2rem; max-width: 800px; margin: 0 auto 2.5rem; color: #fff; text-shadow: 0 2px 15px rgba(0,0,0,0.8), 0 0 20px rgba(0,0,0,0.4); line-height: 1.6;">An AI-Enhanced AR Cinematography Toolkit for Independent Creators. Bridge the gap between vision and execution with intelligent planning and real-time guidance.</p>
+                <div style="display: flex; gap: 1.5rem; justify-content: center; align-items: center; flex-wrap: wrap;">
+                    <a href="domain.html" class="btn btn-primary tilt-card" style="box-shadow: 0 0 20px rgba(0, 242, 255, 0.2);">Explore Research</a>
+                    <a href="#components" class="btn btn-secondary tilt-card">View Components</a>
+                    <button id="camera-btn" class="btn btn-secondary" style="border: 1px solid #00f2ff; display: flex; align-items: center; gap: 10px; background: rgba(0,0,0,0.7); backdrop-filter: blur(10px);">
+                        <span id="camera-dot" style="width: 8px; height: 8px; background: #555; border-radius: 50%;"></span>
+                        <div style="text-align: left;">
+                            <span id="camera-text" style="display: block; font-size: 0.9rem;">Enable Camera View</span>
+                            <span id="camera-status" style="display: block; font-size: 0.6rem; opacity: 0.6; text-transform: uppercase;">Camera View: OFF</span>
+                        </div>
+                    </button>
+                </div>
+                <div id="camera-error" style="margin-top: 1rem; color: #ff4444; font-size: 0.8rem; font-family: monospace; display: none;">
+                    CAMERA PREVIEW UNAVAILABLE. AR HUD SIMULATION ACTIVE.
+                </div>
+            </div>
+        </div>
+
+        <style>
+            @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+            @keyframes audio-bounce { 0% { height: 20%; } 100% { height: 90%; } }
+            @keyframes scan-line { from { top: 0; } to { top: 100%; } }
+            .hud-bracket { transition: all 0.5s ease; animation: pulse-bracket 4s ease-in-out infinite; }
+            @keyframes pulse-bracket { 0%, 100% { transform: scale(1); opacity: 0.5; } 50% { transform: scale(1.1); opacity: 1; } }
+
+            .hud-particles div {
+                position: absolute;
+                width: 2px;
+                height: 2px;
+                background: #00f2ff;
+                border-radius: 50%;
+                opacity: 0.3;
+                animation: float 20s linear infinite;
+            }
+
+            @keyframes float {
+                from { transform: translateY(0) rotate(0deg); opacity: 0.3; }
+                to { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+            }
+
+            @media (max-width: 900px) {
+                .hud-metrics, .hud-motion, .camera-grid, .camera-settings-hud, [style*="left: 30px"], [style*="right: 30px"], [style*="left: 100px"] { display: none !important; }
+                [style*="left: 80px"], [style*="right: 80px"] { left: 40px !important; right: 40px !important; }
+            }
+        </style>
+        <script>
+            // Generate depth dots
+            const particles = document.getElementById('hud-particles');
+            if (particles) {
+                for (let i = 0; i < 30; i++) {
+                    const dot = document.createElement('div');
+                    dot.style.left = Math.random() * 100 + '%';
+                    dot.style.top = Math.random() * 100 + '%';
+                    dot.style.animationDelay = Math.random() * 20 + 's';
+                    particles.appendChild(dot);
+                }
+            }
+
+            // Webcam Logic
+            const cameraBtn = document.getElementById('camera-btn');
+            const cameraBg = document.getElementById('camera-bg');
+            const cameraVideo = document.getElementById('webcam-video');
+            const cameraText = document.getElementById('camera-text');
+            const cameraDot = document.getElementById('camera-dot');
+            const cameraStatus = document.getElementById('camera-status');
+            const cameraError = document.getElementById('camera-error');
+            let isCameraOn = false;
+            let stream = null;
+
+            cameraBtn.addEventListener('click', async () => {
+                if (!isCameraOn) {
+                    try {
+                        stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                        cameraVideo.srcObject = stream;
+                        cameraBg.style.display = 'block';
+                        cameraText.innerText = 'Disable Camera View';
+                        cameraStatus.innerText = 'Camera View: ON';
+                        cameraDot.style.background = '#00f2ff';
+                        cameraDot.style.boxShadow = '0 0 10px #00f2ff';
+                        cameraError.style.display = 'none';
+                        isCameraOn = true;
+                    } catch (err) {
+                        console.error('Camera access denied:', err);
+                        cameraError.style.display = 'block';
+                        cameraDot.style.background = '#ff4444';
+                    }
+                } else {
+                    if (stream) {
+                        stream.getTracks().forEach(track => track.stop());
+                    }
+                    cameraVideo.srcObject = null;
+                    cameraBg.style.display = 'none';
+                    cameraText.innerText = 'Enable Camera View';
+                    cameraStatus.innerText = 'Camera View: OFF';
+                    cameraDot.style.background = '#555';
+                    cameraDot.style.boxShadow = 'none';
+                    isCameraOn = false;
+                }
+            });
+        </script>
+    </section>
+
+    <!-- Research Components Section -->
+    <section id="components" style="padding-top: 5rem;">
+        <div class="container fade-up">
+            <div style="text-align: center; margin-bottom: 4rem;">
+                <h2 style="font-size: 3rem;">Research <span class="text-gradient">Components</span></h2>
+                <p style="color: var(--text-secondary); max-width: 700px; margin: 1rem auto auto;">Three integrated
+                    research domains forming the complete AI+AR cinematic ecosystem.</p>
+            </div>
+
+            <div class="component-grid">
+
+                <!-- Component 1 -->
+                <div class="component-card comp-inactive"
+                    style="--card-accent: #5CC8FF; --card-accent-alpha: rgba(92, 200, 255, 0.2);">
+                    <div class="comp-header">
+                        <div class="comp-num">Component 01</div>
+                        <div style="text-align: right;">
+                            <div class="comp-member">Perera M.N.</div>
+                            <div class="comp-id">IT22360014</div>
+                        </div>
+                    </div>
+                    <h3 class="comp-title">AI-Driven Shot List Generation & Planning</h3>
+                    <p class="comp-desc">Converts script or scene text into storyboard frames and intelligent shot lists
+                        using NLP scene analysis.</p>
+                    <div class="comp-tags">
+                        <span class="comp-tag">NLP Analysis</span>
+                        <span class="comp-tag">AI Storyboard</span>
+                        <span class="comp-tag">Shot Derivation</span>
+                    </div>
+                    <div class="comp-actions">
+                        <a href="component-dassanayake.html" class="btn btn-secondary"
+                            style="flex-grow: 1; text-align: center; padding: 0.8rem;">View More</a>
+                        <a href="#" class="btn-preview" title="Watch Preview">▶</a>
+                    </div>
+                </div>
+
+                <!-- Component 2 -->
+                <div class="component-card comp-inactive"
+                    style="--card-accent: #D1A18F; --card-accent-alpha: rgba(209, 161, 143, 0.2);">
+                    <div class="comp-header">
+                        <div class="comp-num">Component 02</div>
+                        <div style="text-align: right;">
+                            <div class="comp-member">Fernando W.W.R.D.</div>
+                            <div class="comp-id">IT22361554</div>
+                        </div>
+                    </div>
+                    <h3 class="comp-title">AI-Assisted AR Set Design & Pre-Visualization</h3>
+                    <p class="comp-desc">Integrating AI and AR to pre-plan and visualize production sets with virtual
+                        props, lighting, and AI backgrounds.</p>
+                    <div class="comp-tags">
+                        <span class="comp-tag">AR Pre-viz</span>
+                        <span class="comp-tag">Virtual Props</span>
+                        <span class="comp-tag">AI Lighting</span>
+                    </div>
+                    <div class="comp-actions">
+                        <a href="component-dassanayake.html" class="btn btn-secondary"
+                            style="flex-grow: 1; text-align: center; padding: 0.8rem;">View More</a>
+                        <a href="#" class="btn-preview" title="Watch Preview">▶</a>
+                    </div>
+                </div>
+
+                <!-- Component 3 -->
+                <div class="component-card tilt-card pop-target" id="dassanayake-card"
+                    style="--card-accent: #FF7A3D; --card-accent-alpha: rgba(255, 122, 61, 0.2);">
+                    <div class="comp-header">
+                        <div class="comp-num">Component 03</div>
+                        <div style="text-align: right;">
+                            <div class="comp-member">Dassanayake B.A.</div>
+                            <div class="comp-id">IT22178954</div>
+                        </div>
+                    </div>
+                    <h3 class="comp-title">Template Guided AR Cinematography Coach</h3>
+                    <p class="comp-desc">Real-time execution engine providing AR overlays, framing grids, and motion
+                        cues to guide complex cinematic shots.</p>
+                    <div class="comp-tags">
+                        <span class="comp-tag">ARCore</span>
+                        <span class="comp-tag">Live Guidance</span>
+                        <span class="comp-tag">Motion Cues</span>
+                    </div>
+                    <div class="comp-actions">
+                        <a href="component-dassanayake.html" class="btn btn-secondary"
+                            style="flex-grow: 1; text-align: center; padding: 0.8rem;">View More</a>
+                        <a href="#" class="btn-preview" title="Watch Preview">▶</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- System Flow / Pipeline -->
+    <section id="system-flow">
+        <div class="container fade-up">
+            <h2 style="font-size: 3rem; text-align: center; margin-bottom: 4rem;">System <span
+                    class="text-gradient">Architecture</span></h2>
+
+            <div class="pipeline-container">
+                <div class="pipeline-arrow"></div>
+
+                <!-- Step 1 -->
+                <div class="pipeline-node">
+                    <div class="node-icon tilt-card">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z" />
+                        </svg>
+                    </div>
+                    <div class="node-label">Script</div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="pipeline-node">
+                    <div class="node-icon tilt-card">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M19,19H5V5H19M19,3H5A2,2 0 0,0 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5A2,2 0 0,0 19,3M13.96,12.29L11.21,15.83L9.25,13.47L6.5,17H17.5L13.96,12.29Z" />
+                        </svg>
+                    </div>
+                    <div class="node-label">AI Storyboard</div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="pipeline-node">
+                    <div class="node-icon tilt-card">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M21,16.5C21,16.88 20.79,17.21 20.47,17.38L12.57,21.82C12.41,21.94 12.21,22 12,22C11.79,22 11.59,21.94 11.43,21.82L3.53,17.38C3.21,17.21 3,16.88 3,16.5V7.5C3,7.12 3.21,6.79 3.53,6.62L11.43,2.18C11.59,2.06 11.79,2 12,2C12.21,2 12.41,2.06 12.57,2.18L20.47,6.62C20.79,6.79 21,7.12 21,7.5V16.5Z" />
+                        </svg>
+                    </div>
+                    <div class="node-label">Set Design</div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="pipeline-node">
+                    <div class="node-icon tilt-card">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M15,9H5V5H15M12,19A7,7 0 1,1 19,12A7,7 0 0,1 12,19M12,3A9,9 0 0,0 3,12A9,9 0 0,0 12,21A9,9 0 0,0 21,12A9,9 0 0,0 12,3M11,7V12L15.2,14.5L16,13.3L12.5,11.2V7H11Z" />
+                        </svg>
+                    </div>
+                    <div class="node-label">AR Execution</div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="pipeline-node">
+                    <div class="node-icon tilt-card">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M17,10.5V7A1,1 0 0,0 16,6H4A1,1 0 0,0 3,7V17A1,1 0 0,0 4,18H16A1,1 0 0,0 17,17V13.5L21,17.5V6.5L17,10.5Z" />
+                        </svg>
+                    </div>
+                    <div class="node-label">Recording</div>
+                </div>
+
+                <!-- Step 6 -->
+                <div class="pipeline-node">
+                    <div class="node-icon tilt-card">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M16,11.78L20.24,4.45L21.97,5.45L16.74,14.5L10.23,10.75L5.46,19H22V21H2V3H4V17.54L9.5,8L16,11.78Z" />
+                        </svg>
+                    </div>
+                    <div class="node-label">Evaluation</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Prototype Journey -->
+    <section id="journey" style="padding-top: 0;">
+        <div class="container fade-up">
+            <h2 style="font-size: 3rem; margin-bottom: 3rem;">Interactive <span class="text-gradient">Prototype
+                    Journey</span></h2>
+            <div class="methodology-scroll-container pb-4"
+                style="display: flex; overflow-x: auto; gap: 2rem; padding-bottom: 2rem;">
+                <div class="glass-panel tilt-card method-card" style="min-width: 300px; padding: 2rem;">
+                    <h4>1. Scene Input</h4>
+                    <p>User inputs the script or scene description into the mobile app.</p>
+                </div>
+                <div class="glass-panel tilt-card method-card" style="min-width: 300px; padding: 2rem;">
+                    <h4>2. AI Processing</h4>
+                    <p>AI generates storyboard and extracts shot lists.</p>
+                </div>
+                <div class="glass-panel tilt-card method-card" style="min-width: 300px; padding: 2rem;">
+                    <h4>3. AR Guided Recording</h4>
+                    <p>Real-time overlays guide the camera movement and framing.</p>
+                </div>
+                <div class="glass-panel tilt-card method-card" style="min-width: 300px; padding: 2rem;">
+                    <h4>4. Final Video Merge</h4>
+                    <p>App merges recordings and provides an AI shot evaluation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Evaluation & Validation -->
+    <section id="evaluation">
+        <div class="container fade-up">
+            <h2 style="font-size: 3rem; text-align: center; margin-bottom: 4rem;">Evaluation & <span
+                    class="text-gradient">Validation</span></h2>
+            <div class="component-grid">
+                <div class="glass-panel">
+                    <h3 style="color: var(--accent-1); margin-bottom: 1rem;">Comparative Study</h3>
+                    <p>Testing cinematic quality vs. traditional methods with a group of 30 novice filmmakers.</p>
+                </div>
+                <div class="glass-panel">
+                    <h3 style="color: var(--accent-1); margin-bottom: 1rem;">User Experience</h3>
+                    <p>Measuring confidence levels and ease of use using SUS (System Usability Scale) scoring.</p>
+                </div>
+                <div class="glass-panel">
+                    <h3 style="color: var(--accent-1); margin-bottom: 1rem;">Technical Efficiency</h3>
+                    <p>Tracking the reduction in retakes and production time across multiple scene types.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Modal -->
+    <div class="video-modal" id="video-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close">&times;</button>
+            <iframe id="modal-iframe" src="" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <h2 class="text-gradient" style="font-size: 1.5rem; margin-bottom: 0.5rem;">CineAR</h2>
+            <p>&copy; 2026 CineAR Research Project. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Modal Logic
+        const modal = document.getElementById('video-modal');
+        const modalIframe = document.getElementById('modal-iframe');
+        const closeBtn = document.getElementById('modal-close');
+        const previewBtns = document.querySelectorAll('.btn-preview');
+
+        const videoId = 'y-pXL9HqyBc'; // Same for all for now as requested
+
+        previewBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                modalIframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`;
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden'; // Prevent scroll
+            });
+        });
+
+        const closeModal = () => {
+            modal.classList.remove('active');
+            modalIframe.src = '';
+            document.body.style.overflow = 'auto';
+        };
+
+        closeBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        // Component Pop Logic
+        const inactiveCards = document.querySelectorAll('.comp-inactive');
+        const dassanayakeCard = document.getElementById('dassanayake-card');
+
+        inactiveCards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                dassanayakeCard.classList.add('highlighted');
+            });
+            card.addEventListener('mouseleave', () => {
+                dassanayakeCard.classList.remove('highlighted');
+            });
+            card.addEventListener('click', () => {
+                window.location.href = 'component-dassanayake.html';
+            });
+        });
+    </script>
+
+</body>
+
+</html>

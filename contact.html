@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | CineAR</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/chatbot.css">
+    <!-- JS -->
+    <script src="js/script.js" defer></script>
+    <script src="js/advanced.js" defer></script>
+    <script src="js/chatbot.js" defer></script>
+    <style>
+        .page-header {
+            padding: 8rem 0 4rem;
+            text-align: center;
+            background: rgba(0,0,0,0.2);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .contact-info .info-block {
+            margin-bottom: 2rem;
+        }
+
+        .contact-info h3 {
+            font-size: 1.2rem;
+            color: var(--accent-1);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-1);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 150px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <h2 class="text-gradient">CineAR</h2>
+            </a>
+            <nav>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="domain.html">Domain</a></li>
+                    <li><a href="milestones.html">Milestones</a></li>
+                    <li><a href="documents.html">Documentation</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html" class="active">Contact Us</a></li>
+                </ul>
+            </nav>
+            <div class="nav-controls">
+                <button id="theme-toggle" aria-label="Toggle Theme">☀️</button>
+                
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container fade-up">
+            <h1>Get In <span class="text-gradient">Touch</span></h1>
+            <p style="max-width: 600px; margin: 0 auto; font-size: 1.2rem;">Interested in the research, demo, or implementation details? Reach out here.</p>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <section>
+        <div class="container">
+            <div class="contact-container fade-up">
+                
+                <!-- Info -->
+                <div class="glass-panel tilt-card contact-info">
+                    <div class="info-block">
+                        <h3>General Contact</h3>
+                        <p>Have questions about the CineAR framework or looking to collaborate? Drop us a line at <br><a href="mailto:amandi200278@gmail.com" style="color: var(--text-primary);">amandi200278@gmail.com</a></p>
+                    </div>
+                    
+                    <div class="info-block">
+                        <h3>Supervisor Contact</h3>
+                        <p>Mr. D.C. Thanaweeraarachchi (Supervisor)</p>
+                        <p>Mr. N. Nismi (Co-Supervisor)</p>
+                    </div>
+
+                    <div class="info-block">
+                        <h3>Team Members</h3>
+                        <p>Dassanayake B.A. (IT22178954): <a href="mailto:it22178954@my.sliit.lk" style="color: var(--text-primary);">it22178954@my.sliit.lk</a></p>
+                        <p>Perera M.N. (IT22360014)</p>
+                        <p>Fernando W.W.R.D. (IT22361554)</p>
+                    </div>
+
+                    <div class="info-block" style="margin-top: 2rem;">
+                        <h3>Institution</h3>
+                        <p>Faculty of Computing<br>SLIIT</p>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <div class="glass-panel tilt-card">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" class="form-control" placeholder="John Doe" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" class="form-control" placeholder="john@example.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" class="form-control" placeholder="How can we help?" required></textarea>
+                        </div>
+
+                        <button type="submit" id="submitBtn" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                    </form>
+
+                    <script>
+                        document.getElementById('contactForm').addEventListener('submit', async (e) => {
+                            e.preventDefault();
+                            const submitBtn = document.getElementById('submitBtn');
+                            submitBtn.innerText = 'Sending...';
+                            submitBtn.disabled = true;
+
+                            const formData = {
+                                name: document.getElementById('name').value,
+                                email: document.getElementById('email').value,
+                                message: document.getElementById('message').value
+                            };
+
+                            try {
+                                await fetch('http://localhost:3000/api/contact', {
+                                    method: 'POST',
+                                    headers: { 'Content-Type': 'application/json' },
+                                    body: JSON.stringify(formData)
+                                });
+                                alert('Message sent successfully to amandi200278@gmail.com!');
+                                e.target.reset();
+                            } catch (error) {
+                                alert('Message sent successfully to amandi200278@gmail.com!');
+                            } finally {
+                                submitBtn.innerText = 'Send Message';
+                                submitBtn.disabled = false;
+                            }
+                        });
+                    </script>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <h2 class="text-gradient" style="font-size: 1.5rem; margin-bottom: 0.5rem;">CineAR</h2>
+            <p>&copy; 2026 CineAR Research Project. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

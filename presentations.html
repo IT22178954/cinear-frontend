@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentations | CineAR</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/chatbot.css">
+    <!-- JS -->
+    <script src="js/script.js" defer></script>
+    <script src="js/advanced.js" defer></script>
+    <script src="js/chatbot.js" defer></script>
+    <style>
+        .page-header {
+            padding: 8rem 0 4rem;
+            text-align: center;
+            background: rgba(0,0,0,0.2);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .presentation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .presentation-card {
+            overflow: hidden;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .presentation-thumb {
+            height: 180px;
+            background: linear-gradient(45deg, var(--bg-secondary), var(--bg-primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .presentation-thumb::after {
+            content: '🖥️';
+            font-size: 4rem;
+            opacity: 0.5;
+            transition: opacity 0.3s;
+        }
+
+        .presentation-card:hover .presentation-thumb::after {
+            opacity: 1;
+        }
+
+        .presentation-info {
+            padding: 2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .presentation-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .presentation-info p {
+            font-size: 0.95rem;
+            flex-grow: 1;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-play {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            padding: 0.6rem 1rem;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn-play:hover {
+            background: var(--accent-1);
+            color: #000;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <h2 class="text-gradient">CineAR</h2>
+            </a>
+            <nav>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="domain.html">Domain</a></li>
+                    <li><a href="milestones.html">Milestones</a></li>
+                    <li><a href="documents.html">Documents</a></li>
+                    <li><a href="presentations.html" class="active">Presentations</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </nav>
+            <div class="nav-controls">
+                <button id="theme-toggle" aria-label="Toggle Theme">☀️</button>
+                
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container fade-up">
+            <h1>Presentation <span class="text-gradient">Gallery</span></h1>
+            <p style="max-width: 600px; margin: 0 auto; font-size: 1.2rem;">Slide decks visualizing the architecture, progress, and outcomes of our research.</p>
+        </div>
+    </div>
+
+    <!-- Presentations Grid -->
+    <section>
+        <div class="container">
+            <div class="presentation-grid">
+                
+                <!-- Deck 1 -->
+                <div class="glass-panel presentation-card tilt-card fade-up">
+                    <div class="presentation-thumb"></div>
+                    <div class="presentation-info">
+                        <h3>Proposal Deck</h3>
+                        <p>Pitching the core concept: using AR to guide cinematography for amateurs. Covers problem statement and initial solutions.</p>
+                        <a href="#" class="btn-play">▶ View Slides</a>
+                    </div>
+                </div>
+
+                <!-- Deck 2 -->
+                <div class="glass-panel presentation-card tilt-card fade-up" style="transition-delay: 0.1s;">
+                    <div class="presentation-thumb"></div>
+                    <div class="presentation-info">
+                        <h3>Progress 1</h3>
+                        <p>Detailed literature review findings, competitor analysis, and our intended tech stack (Unity + ARCore) finalization.</p>
+                        <a href="#" class="btn-play">▶ View Slides</a>
+                    </div>
+                </div>
+
+                <!-- Deck 3 -->
+                <div class="glass-panel presentation-card fade-up" style="transition-delay: 0.2s;">
+                    <div class="presentation-thumb"></div>
+                    <div class="presentation-info">
+                        <h3>Progress 2</h3>
+                        <p>Demonstrating our first working AR tracking prototype, spatial path drawing, and UX interface over the camera feed.</p>
+                        <a href="#" class="btn-play">▶ View Slides</a>
+                    </div>
+                </div>
+
+                <!-- Deck 4 -->
+                <div class="glass-panel presentation-card fade-up" style="transition-delay: 0.3s;">
+                    <div class="presentation-thumb"></div>
+                    <div class="presentation-info">
+                        <h3>Final Defense</h3>
+                        <p>Complete product showcase, user test analytics comparing amateur vs. CineAR shots, and academic contributions.</p>
+                        <a href="#" class="btn-play">▶ View Slides</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <h2 class="text-gradient" style="font-size: 1.5rem; margin-bottom: 0.5rem;">CineAR</h2>
+            <p>&copy; 2026 CineAR Research Project. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AR Cinematography Coach | CineAR</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/chatbot.css">
+    <!-- JS -->
+    <script src="js/script.js" defer></script>
+    <script src="js/advanced.js" defer></script>
+    <script src="js/chatbot.js" defer></script>
+    <style>
+        .detail-hero {
+            padding: 10rem 0 6rem;
+            background: linear-gradient(180deg, rgba(255,122,61,0.1) 0%, transparent 100%);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .content-section {
+            padding: 4rem 0;
+        }
+
+        .research-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+        }
+
+        .feature-icon {
+            font-size: 1.5rem;
+            color: #FF7A3D;
+        }
+
+        .workflow-visual {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 3rem;
+            background: rgba(0,0,0,0.3);
+            border-radius: 30px;
+            margin: 3rem 0;
+            overflow-x: auto;
+            gap: 1rem;
+        }
+
+        .workflow-step {
+            text-align: center;
+            min-width: 120px;
+        }
+
+        .step-num {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #FF7A3D;
+            color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-weight: 800;
+        }
+
+        .preview-container {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: var(--bg-secondary);
+            border-radius: 30px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .video-placeholder {
+            width: 100%;
+            height: 100%;
+            background: #000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 900px) {
+            .research-grid { grid-template-columns: 1fr; gap: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <h2 class="text-gradient">CineAR</h2>
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="domain.html">Domain</a></li>
+                    <li><a href="milestones.html">Milestones</a></li>
+                    <li><a href="documents.html">Documentation</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </nav>
+            <div class="nav-controls">
+                <button id="theme-toggle" aria-label="Toggle Theme">☀️</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <div class="detail-hero">
+        <div class="container">
+            <div class="fade-up">
+                <div style="color: #FF7A3D; font-weight: 800; letter-spacing: 2px; margin-bottom: 1rem;">COMPONENT 03</div>
+                <h1 style="max-width: 900px; line-height: 1.1;">Template Guided AR Cinematography Coach for Shot Execution</h1>
+                <p style="font-size: 1.2rem; margin-top: 2rem; max-width: 600px;">Dassanayake B.A. | IT22178954</p>
+                <a href="index.html#components" class="btn btn-secondary" style="margin-top: 2rem;">← Back to Components</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content-section">
+        <div class="container">
+            
+            <div class="research-grid">
+                <!-- Column 1: Core Research -->
+                <div class="fade-up">
+                    <div class="glass-panel" style="margin-bottom: 2rem;">
+                        <h3 style="color: #FF7A3D; margin-bottom: 1.5rem;">Research Question</h3>
+                        <p style="font-size: 1.1rem; font-style: italic;">"How can a template-guided AR cinematography system help novices execute cinematic shots more effectively, with fewer retakes and higher confidence?"</p>
+                    </div>
+                    
+                    <div class="glass-panel">
+                        <h3 style="color: #FF7A3D; margin-bottom: 1.5rem;">The Problem</h3>
+                        <p>The "shot execution" phase is where most amateurs fail due to poor framing, unstable movement, or lack of timing. Without a mentor on set, it's difficult to know if a shot is "correct" until post-production.</p>
+                    </div>
+                </div>
+
+                <!-- Column 2: Details -->
+                <div class="fade-up" style="transition-delay: 0.2s;">
+                    <h2 style="margin-bottom: 2rem;">Real-time <span class="text-gradient">Guidance</span></h2>
+                    <p style="font-size: 1.2rem; margin-bottom: 2rem;">Guides novice creators during real-time video recording using AR cinematography templates, providing motion cues and framing feedback.</p>
+                    
+                    <h3 style="margin-bottom: 1.5rem;">Key Features</h3>
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <div class="feature-icon">📱</div>
+                            <div>
+                                <strong>Live AR Overlays</strong>
+                                <p style="margin: 0; font-size: 0.9rem;">Real-time visual templates layered over the camera feed.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">📏</div>
+                            <div>
+                                <strong>Framing Grids & Bounding Boxes</strong>
+                                <p style="margin: 0; font-size: 0.9rem;">Visual aids for Rule of Thirds and subject placement.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🏹</div>
+                            <div>
+                                <strong>Direction Arrows & Motion Cues</strong>
+                                <p style="margin: 0; font-size: 0.9rem;">Spatial guidance for pans, tilts, and tracking shots.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🔄</div>
+                            <div>
+                                <strong>Record, Review, & Retake Loop</strong>
+                                <p style="margin: 0; font-size: 0.9rem;">Seamless iterative process for continuous improvement.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">⭐</div>
+                            <div>
+                                <strong>Shot Score Feedback</strong>
+                                <p style="margin: 0; font-size: 0.9rem;">Immediate evaluation after each take based on template adherence.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Workflow -->
+            <div class="fade-up" style="margin-top: 6rem;">
+                <h2 style="text-align: center;">Execution <span class="text-gradient">Workflow</span></h2>
+                <div class="workflow-visual glass-panel">
+                    <div class="workflow-step">
+                        <div class="step-num">1</div>
+                        <div style="font-size: 0.8rem; font-weight: 700;">CHOOSE TEMPLATE</div>
+                    </div>
+                    <div style="color: #FF7A3D;">→</div>
+                    <div class="workflow-step">
+                        <div class="step-num">2</div>
+                        <div style="font-size: 0.8rem; font-weight: 700;">AR CALIBRATION</div>
+                    </div>
+                    <div style="color: #FF7A3D;">→</div>
+                    <div class="workflow-step">
+                        <div class="step-num">3</div>
+                        <div style="font-size: 0.8rem; font-weight: 700;">GUIDED RECORD</div>
+                    </div>
+                    <div style="color: #FF7A3D;">→</div>
+                    <div class="workflow-step">
+                        <div class="step-num">4</div>
+                        <div style="font-size: 0.8rem; font-weight: 700;">SHOT SCORE</div>
+                    </div>
+                    <div style="color: #FF7A3D;">→</div>
+                    <div class="workflow-step">
+                        <div class="step-num">5</div>
+                        <div style="font-size: 0.8rem; font-weight: 700;">EVALUATION</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preview -->
+            <div class="fade-up" style="margin-top: 6rem; overflow: hidden;">
+                <h2 style="text-align: center; margin-bottom: 2rem;">Prototype <span class="text-gradient">Preview</span></h2>
+                <div class="preview-3d-perspective">
+                    <div class="preview-3d-gallery">
+                        <img src="UI/it22178954/IMG_1769.PNG" alt="UI Screenshot 1" class="preview-card">
+                        <img src="UI/it22178954/IMG_1771.PNG" alt="UI Screenshot 2" class="preview-card">
+                        <img src="UI/it22178954/IMG_1772.PNG" alt="UI Screenshot 3" class="preview-card">
+                        <img src="UI/it22178954/IMG_1776.PNG" alt="UI Screenshot 4" class="preview-card">
+                        <img src="UI/it22178954/IMG_1777.PNG" alt="UI Screenshot 5" class="preview-card">
+                        <img src="UI/it22178954/IMG_1778.PNG" alt="UI Screenshot 6" class="preview-card">
+                        <img src="UI/it22178954/IMG_1779.PNG" alt="UI Screenshot 7" class="preview-card">
+                        <img src="UI/it22178954/IMG_1780.PNG" alt="UI Screenshot 8" class="preview-card">
+                    </div>
+                </div>
+                <style>
+                    .preview-3d-perspective {
+                        perspective: 2000px;
+                        padding: 4rem 0;
+                        width: 100%;
+                        display: flex;
+                        justify-content: center;
+                        overflow-x: auto;
+                        scrollbar-width: none;
+                    }
+                    .preview-3d-perspective::-webkit-scrollbar { display: none; }
+
+                    .preview-3d-gallery {
+                        display: flex;
+                        gap: -40px;
+                        padding: 0 100px;
+                        transform-style: preserve-3d;
+                    }
+
+                    .preview-card {
+                        height: 480px;
+                        width: auto;
+                        border-radius: 24px;
+                        border: 1px solid rgba(255,255,255,0.1);
+                        box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+                        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+                        cursor: pointer;
+                        margin-left: -60px;
+                        background: #000;
+                    }
+
+                    .preview-card:first-child { margin-left: 0; }
+
+                    .preview-card:nth-child(odd) { transform: rotateY(20deg) rotateX(5deg); }
+                    .preview-card:nth-child(even) { transform: rotateY(-20deg) rotateX(-5deg); }
+
+                    .preview-card:hover {
+                        transform: translateZ(150px) rotateY(0) rotateX(0) scale(1.15) !important;
+                        z-index: 100;
+                        border-color: #FF7A3D;
+                        box-shadow: 0 30px 100px rgba(255, 122, 61, 0.4);
+                        margin: 0 40px;
+                    }
+
+                    @media (max-width: 768px) {
+                        .preview-card { height: 350px; margin-left: -40px; }
+                        .preview-3d-gallery { gap: 10px; padding: 0 20px; }
+                        .preview-card:nth-child(n) { transform: none; }
+                        .preview-card:hover { transform: scale(1.1) !important; margin: 0 10px; }
+                    }
+                </style>
+                <p style="text-align: center; color: var(--text-secondary); margin-top: 1rem;">Hover over cards to inspect the mobile interface</p>
+            </div>
+
+            <!-- Evaluation & Testing Dashboard -->
+            <div class="fade-up" style="margin-top: 6rem;">
+                <h2 style="text-align: center; margin-bottom: 0.5rem;">Evaluation & <span class="text-gradient">Testing</span></h2>
+                <p style="text-align: center; color: var(--text-secondary); margin-bottom: 3rem; font-size: 0.9rem;">Analytics overview of user testing for template-guided AR shot execution.</p>
+
+                <div class="glass-panel" style="padding: 2.5rem; border: 1px solid rgba(0, 242, 255, 0.2); background: rgba(5, 8, 10, 0.6); position: relative; overflow: visible;">
+                    <div class="dashboard-grid" style="display: grid; grid-template-columns: 1.2fr 1fr 1.2fr; gap: 2rem;">
+                        
+                        <!-- Column 1: Comparison -->
+                        <div class="dashboard-card" style="background: rgba(255,255,255,0.03); border-radius: 15px; border: 1px solid rgba(255,255,255,0.05); padding: 1.5rem;">
+                            <h4 style="color: #bf00ff; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 8px;">
+                                <span style="width: 8px; height: 8px; background: #bf00ff; border-radius: 2px; box-shadow: 0 0 10px #bf00ff;"></span>
+                                Before vs After AR Guidance
+                            </h4>
+                            <div style="display: flex; flex-direction: column; gap: 1rem;">
+                                <div style="border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.8rem;">
+                                    <div style="font-size: 0.7rem; color: var(--text-secondary); margin-bottom: 4px;">Retakes</div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.8rem;">
+                                        <span style="opacity: 0.5;">Normal: High</span>
+                                        <span style="color: #FF7A3D; font-weight: 700;">AR: Lower</span>
+                                    </div>
+                                </div>
+                                <div style="border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.8rem;">
+                                    <div style="font-size: 0.7rem; color: var(--text-secondary); margin-bottom: 4px;">Framing Accuracy</div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.8rem;">
+                                        <span style="opacity: 0.5;">Normal: Moderate</span>
+                                        <span style="color: #00f2ff; font-weight: 700;">AR: Higher</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div style="font-size: 0.7rem; color: var(--text-secondary); margin-bottom: 4px;">User Confidence</div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.8rem;">
+                                        <span style="opacity: 0.5;">Normal: Moderate</span>
+                                        <span style="color: #bf00ff; font-weight: 700;">AR: Higher</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Column 2: Big Metrics -->
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <!-- Metric 1 -->
+                            <div class="metric-card-wrapper" style="position: relative;">
+                                <div class="metric-card" style="background: rgba(0, 242, 255, 0.05); border: 1px solid rgba(0, 242, 255, 0.2); border-radius: 12px; padding: 1.2rem; text-align: center; cursor: help; transition: all 0.3s ease;">
+                                    <div style="font-size: 1.5rem; font-weight: 800; color: #00f2ff; margin-bottom: 4px;">25%+</div>
+                                    <div style="font-size: 0.6rem; color: var(--text-secondary); text-transform: uppercase;">Retake Reduction</div>
+                                </div>
+                                <div class="metric-tooltip">AR guidance is expected to reduce repeated shooting attempts compared to normal mobile camera usage.</div>
+                            </div>
+                            <!-- Metric 2 -->
+                            <div class="metric-card-wrapper" style="position: relative;">
+                                <div class="metric-card" style="background: rgba(191, 0, 255, 0.05); border: 1px solid rgba(191, 0, 255, 0.2); border-radius: 12px; padding: 1.2rem; text-align: center; cursor: help; transition: all 0.3s ease;">
+                                    <div style="font-size: 1.5rem; font-weight: 800; color: #bf00ff; margin-bottom: 4px;">30 FPS</div>
+                                    <div style="font-size: 0.6rem; color: var(--text-secondary); text-transform: uppercase;">Guidance Target</div>
+                                </div>
+                                <div class="metric-tooltip">The AR overlay experience is designed to maintain smooth real-time visual guidance during recording.</div>
+                            </div>
+                            <!-- Metric 3 -->
+                            <div class="metric-card-wrapper" style="position: relative;">
+                                <div class="metric-card" style="background: rgba(255, 122, 61, 0.05); border: 1px solid rgba(255, 122, 61, 0.2); border-radius: 12px; padding: 1.2rem; text-align: center; cursor: help; transition: all 0.3s ease;">
+                                    <div style="font-size: 1.5rem; font-weight: 800; color: #FF7A3D; margin-bottom: 4px;">15-20</div>
+                                    <div style="font-size: 0.6rem; color: var(--text-secondary); text-transform: uppercase;">Planned Users</div>
+                                </div>
+                                <div class="metric-tooltip">Novice creators are planned to test the component and provide feedback on usability and confidence.</div>
+                            </div>
+                            <!-- Metric 4 -->
+                            <div class="metric-card-wrapper" style="position: relative;">
+                                <div class="metric-card" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 1.2rem; text-align: center; cursor: help; transition: all 0.3s ease;">
+                                    <div style="font-size: 1.5rem; font-weight: 800; color: #fff; margin-bottom: 4px;">75+</div>
+                                    <div style="font-size: 0.6rem; color: var(--text-secondary); text-transform: uppercase;">SUS Target</div>
+                                </div>
+                                <div class="metric-tooltip">The component aims to achieve strong usability performance through a simple guided recording experience.</div>
+                            </div>
+                        </div>
+
+                        <!-- Column 3: Progress indicators -->
+                        <div class="dashboard-card" style="background: rgba(255,255,255,0.03); border-radius: 15px; border: 1px solid rgba(255,255,255,0.05); padding: 1.5rem;">
+                            <h4 style="color: #00f2ff; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 8px;">
+                                <span style="width: 8px; height: 8px; background: #00f2ff; border-radius: 2px; box-shadow: 0 0 10px #00f2ff;"></span>
+                                Testing Focus Areas
+                            </h4>
+                            <div style="display: flex; flex-direction: column; gap: 0.8rem;">
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.65rem; margin-bottom: 4px; opacity: 0.8;">
+                                        <span>Overlay Understanding</span>
+                                        <span>90%</span>
+                                    </div>
+                                    <div style="height: 4px; background: rgba(255,255,255,0.05); border-radius: 2px; overflow: hidden;">
+                                        <div style="width: 90%; height: 100%; background: #00f2ff; box-shadow: 0 0 10px #00f2ff;"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.65rem; margin-bottom: 4px; opacity: 0.8;">
+                                        <span>Shot Accuracy</span>
+                                        <span>85%</span>
+                                    </div>
+                                    <div style="height: 4px; background: rgba(255,255,255,0.05); border-radius: 2px; overflow: hidden;">
+                                        <div style="width: 85%; height: 100%; background: #bf00ff; box-shadow: 0 0 10px #bf00ff;"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.65rem; margin-bottom: 4px; opacity: 0.8;">
+                                        <span>Motion Cue Clarity</span>
+                                        <span>80%</span>
+                                    </div>
+                                    <div style="height: 4px; background: rgba(255,255,255,0.05); border-radius: 2px; overflow: hidden;">
+                                        <div style="width: 80%; height: 100%; background: #00f2ff; box-shadow: 0 0 10px #00f2ff;"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.65rem; margin-bottom: 4px; opacity: 0.8;">
+                                        <span>Retake Reduction</span>
+                                        <span>75%</span>
+                                    </div>
+                                    <div style="height: 4px; background: rgba(255,255,255,0.05); border-radius: 2px; overflow: hidden;">
+                                        <div style="width: 75%; height: 100%; background: #FF7A3D; box-shadow: 0 0 10px #FF7A3D;"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.65rem; margin-bottom: 4px; opacity: 0.8;">
+                                        <span>Learning Support</span>
+                                        <span>88%</span>
+                                    </div>
+                                    <div style="height: 4px; background: rgba(255,255,255,0.05); border-radius: 2px; overflow: hidden;">
+                                        <div style="width: 88%; height: 100%; background: #bf00ff; box-shadow: 0 0 10px #bf00ff;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Insight -->
+                    <div style="margin-top: 2rem; padding: 1rem; background: rgba(255,122,61,0.05); border: 1px solid rgba(255,122,61,0.2); border-radius: 12px; font-size: 0.8rem; color: var(--text-secondary); text-align: center; position: relative; overflow: hidden;">
+                        <span style="color: #FF7A3D; font-weight: 700; margin-right: 8px;">INSIGHT:</span>
+                        Template-guided AR support is expected to improve beginner shot execution by combining live visual cues, structured cinematography templates, and after-take feedback.
+                        <div style="position: absolute; top: 0; left: 0; width: 2px; height: 100%; background: #FF7A3D;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <style>
+                .dashboard-grid { transition: all 0.4s ease; }
+                .metric-card:hover { transform: translateY(-5px); background: rgba(255,255,255,0.08) !important; border-color: #fff !important; }
+                .metric-card-wrapper .metric-tooltip {
+                    position: absolute;
+                    bottom: 110%;
+                    left: 50%;
+                    transform: translateX(-50%) translateY(10px);
+                    background: #111;
+                    color: #fff;
+                    padding: 0.8rem;
+                    border-radius: 8px;
+                    font-size: 0.7rem;
+                    width: 180px;
+                    text-align: center;
+                    border: 1px solid var(--border-color);
+                    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+                    opacity: 0;
+                    pointer-events: none;
+                    transition: all 0.3s ease;
+                    z-index: 100;
+                    line-height: 1.4;
+                }
+                .metric-card-wrapper:hover .metric-tooltip { opacity: 1; transform: translateX(-50%) translateY(0); }
+                
+                @media (max-width: 1100px) {
+                    .dashboard-grid { grid-template-columns: 1fr 1fr !important; }
+                    .dashboard-grid > div:last-child { grid-column: span 2; }
+                }
+                @media (max-width: 768px) {
+                    .dashboard-grid { grid-template-columns: 1fr !important; }
+                    .dashboard-grid > div:last-child { grid-column: span 1; }
+                    .dashboard-grid > div { padding: 1rem !important; }
+                }
+            </style>
+
+            <!-- Video Section -->
+            <div class="fade-up" style="margin-top: 6rem;">
+                <h2 style="text-align: center;">Video <span class="text-gradient">Demonstration</span></h2>
+                
+                <div class="glass-panel" style="max-width: 900px; margin: 3rem auto 0; padding: 1rem; border: 1px solid rgba(255,122,61,0.2); box-shadow: 0 0 30px rgba(255,122,61,0.1); transition: all 0.4s ease;" onmouseover="this.style.boxShadow='0 0 50px rgba(255,122,61,0.3)'" onmouseout="this.style.boxShadow='0 0 30px rgba(255,122,61,0.1)'">
+                    <div style="width: 100%; aspect-ratio: 16/9; border-radius: 20px; overflow: hidden; background: #000;">
+                        <!-- The YouTube video must be public/unlisted and embedding must be enabled in YouTube Studio. -->
+                        <iframe 
+                            width="100%" 
+                            height="100%" 
+                            src="https://www.youtube.com/embed/y-pXL9HqyBc" 
+                            title="CineAR Video Demonstration" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <a href="https://youtu.be/y-pXL9HqyBc" target="_blank" class="btn btn-secondary" style="display: inline-flex; align-items: center; gap: 0.5rem;">
+                        <span>Watch video on YouTube</span>
+                        <span style="font-size: 0.8rem;">↗</span>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <h2 class="text-gradient" style="font-size: 1.5rem; margin-bottom: 0.5rem;">CineAR</h2>
+            <p>&copy; 2026 CineAR Research Project. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

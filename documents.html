@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documents | CineAR</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/chatbot.css">
+    <!-- JS -->
+    <script src="js/script.js" defer></script>
+    <script src="js/advanced.js" defer></script>
+    <script src="js/chatbot.js" defer></script>
+    <style>
+        .page-header {
+            padding: 8rem 0 4rem;
+            text-align: center;
+            background: rgba(0,0,0,0.2);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .doc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .doc-card {
+            display: flex;
+            flex-direction: column;
+            padding: 2rem;
+            height: 100%;
+        }
+
+        .doc-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .doc-type {
+            font-size: 0.8rem;
+            color: var(--accent-1);
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .doc-card h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.4rem;
+        }
+        
+        .doc-card p {
+            flex-grow: 1;
+            font-size: 0.95rem;
+        }
+
+        .doc-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .doc-status {
+            font-size: 0.85rem;
+            color: #28a745;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        
+        .doc-status.pending {
+            color: var(--accent-2);
+        }
+
+        .btn-sm {
+            padding: 0.4rem 1rem;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <h2 class="text-gradient">CineAR</h2>
+            </a>
+            <nav>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="domain.html">Domain</a></li>
+                    <li><a href="milestones.html">Milestones</a></li>
+                    <li><a href="documents.html" class="active">Documentation</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </nav>
+            <div class="nav-controls">
+                <button id="theme-toggle" aria-label="Toggle Theme">☀️</button>
+                
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container fade-up">
+            <h1>Research <span class="text-gradient">Archive</span></h1>
+            <p style="max-width: 600px; margin: 0 auto; font-size: 1.2rem;">Official deliverables, charters, and research material for the CineAR project.</p>
+        </div>
+    </div>
+
+    <!-- Documents Grid -->
+    <section>
+        <div class="container">
+            <div class="doc-grid">
+                
+                <!-- Doc 1 -->
+                <div class="glass-panel doc-card tilt-card fade-up">
+                    <div class="doc-icon">📑</div>
+                    <div class="doc-type">Foundation</div>
+                    <h3>Project Charter</h3>
+                    <p>The initial document outlining the complete scope, objectives, stakeholders, and timeline for the CineAR research.</p>
+                    <div class="doc-footer">
+                        <div class="doc-status">✓ Finalized</div>
+                        <a href="#" class="btn btn-secondary btn-sm">View PDF</a>
+                    </div>
+                </div>
+
+                <!-- Doc 2 -->
+                <div class="glass-panel doc-card tilt-card fade-up" style="transition-delay: 0.1s;">
+                    <div class="doc-icon">📄</div>
+                    <div class="doc-type">Strategic</div>
+                    <h3>Proposal Document</h3>
+                    <p>Comprehensive overview of our intended AR architecture and methodologies presented prior to development.</p>
+                    <div class="doc-footer">
+                        <div class="doc-status">✓ Finalized</div>
+                        <a href="#" class="btn btn-secondary btn-sm">View PDF</a>
+                    </div>
+                </div>
+
+                <!-- Doc 3 -->
+                <div class="glass-panel doc-card fade-up" style="transition-delay: 0.2s;">
+                    <div class="doc-icon">📋</div>
+                    <div class="doc-type">Management</div>
+                    <h3>Checklist Documents</h3>
+                    <p>Sequential breakdown of development tasks, UI implementation milestones, and testing requirements.</p>
+                    <div class="doc-footer">
+                        <div class="doc-status">✓ Finalized</div>
+                        <a href="#" class="btn btn-secondary btn-sm">View PDF</a>
+                    </div>
+                </div>
+
+                <!-- Doc 4 -->
+                <div class="glass-panel doc-card fade-up" style="transition-delay: 0.3s;">
+                    <div class="doc-icon">📚</div>
+                    <div class="doc-type">Comprehensive</div>
+                    <h3>Final Group Report</h3>
+                    <p>The primary research thesis including user study results, system architecture diagrams, and the code methodology.</p>
+                    <div class="doc-footer">
+                        <div class="doc-status pending">⏳ Pending Review</div>
+                        <a href="#" class="btn btn-secondary btn-sm" style="opacity: 0.5; pointer-events: none;">Locked</a>
+                    </div>
+                </div>
+
+                <!-- Doc 5 -->
+                <div class="glass-panel doc-card fade-up" style="transition-delay: 0.4s;">
+                    <div class="doc-icon">👤</div>
+                    <div class="doc-type">Individual</div>
+                    <h3>Individual Report – Perera M.N.</h3>
+                    <p>Detailed analysis and findings for Component 1: AI Shot List Generation and Storyboard Planning.</p>
+                    <div class="doc-footer">
+                        <div class="doc-status pending">⏳ Pending Review</div>
+                        <a href="#" class="btn btn-secondary btn-sm" style="opacity: 0.5; pointer-events: none;">Locked</a>
+                    </div>
+                </div>
+
+                <!-- Doc 6 -->
+                <div class="glass-panel doc-card fade-up" style="transition-delay: 0.5s;">
+                    <div class="doc-icon">👤</div>
+                    <div class="doc-type">Individual</div>
+                    <h3>Individual Report – Fernando W.W.R.D.</h3>
+                    <p>Detailed analysis and findings for Component 2: AI/AR Set Design and Pre-Production Planning.</p>
+                    <div class="doc-footer">
+                        <div class="doc-status pending">⏳ Pending Review</div>
+                        <a href="#" class="btn btn-secondary btn-sm" style="opacity: 0.5; pointer-events: none;">Locked</a>
+                    </div>
+                </div>
+
+                <!-- Doc 7 -->
+                <div class="glass-panel doc-card fade-up" style="transition-delay: 0.6s;">
+                    <div class="doc-icon">👤</div>
+                    <div class="doc-type">Individual</div>
+                    <h3>Individual Report – Dassanayake B.A.</h3>
+                    <p>Detailed analysis and findings for Component 3: Template Guided AR Cinematography Coach for Shot Execution.</p>
+                    <div class="doc-footer">
+                        <div class="doc-status pending">⏳ Pending Review</div>
+                        <a href="#" class="btn btn-secondary btn-sm" style="opacity: 0.5; pointer-events: none;">Locked</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Page Header for Presentations -->
+    <div class="page-header" style="padding-top: 4rem;">
+        <div class="container fade-up">
+            <h1>Presentation <span class="text-gradient">Gallery</span></h1>
+            <p style="max-width: 600px; margin: 0 auto; font-size: 1.2rem;">Slide decks visualizing the architecture, progress, and outcomes of our research.</p>
+        </div>
+    </div>
+
+    <!-- Presentations Grid -->
+    <section>
+        <div class="container">
+            <div class="doc-grid">
+                
+                <!-- Deck 1 -->
+                <div class="glass-panel doc-card tilt-card fade-up">
+                    <div class="doc-icon">🖥️</div>
+                    <div class="doc-type">Presentation</div>
+                    <h3>Proposal Deck</h3>
+                    <p>Pitching the core concept: using AR to guide cinematography for amateurs. Covers problem statement and initial solutions.</p>
+                    <div class="doc-footer">
+                        <div class="doc-status">✓ Finalized</div>
+                        <a href="#" class="btn btn-secondary btn-sm">View Slides</a>
+                    </div>
+                </div>
+
+                <!-- Deck 2 -->
+                <div class="glass-panel doc-card tilt-card fade-up" style="transition-delay: 0.1s;">
+                    <div class="doc-icon">🖥️</div>
+                    <div class="doc-type">Presentation</div>
+                    <h3>Progress 1</h3>
+                    <p>Detailed literature review findings, competitor analysis, and our intended tech stack (Unity + ARCore) finalization.</p>
+                    <div class="doc-footer">
+                        <div class="doc-status">✓ Finalized</div>
+                        <a href="#" class="btn btn-secondary btn-sm">View Slides</a>
+                    </div>
+                </div>
+
+                <!-- Deck 3 -->
+                <div class="glass-panel doc-card fade-up" style="transition-delay: 0.2s;">
+                    <div class="doc-icon">🖥️</div>
+                    <div class="doc-type">Presentation</div>
+                    <h3>Progress 2</h3>
+                    <p>Demonstrating our first working AR tracking prototype, spatial path drawing, and UX interface over the camera feed.</p>
+                    <div class="doc-footer">
+                        <div class="doc-status">✓ Finalized</div>
+                        <a href="#" class="btn btn-secondary btn-sm">View Slides</a>
+                    </div>
+                </div>
+
+                <!-- Deck 4 -->
+                <div class="glass-panel doc-card fade-up" style="transition-delay: 0.3s;">
+                    <div class="doc-icon">🖥️</div>
+                    <div class="doc-type">Presentation</div>
+                    <h3>Final Defense</h3>
+                    <p>Complete product showcase, user test analytics comparing amateur vs. CineAR shots, and academic contributions.</p>
+                    <div class="doc-footer">
+                        <div class="doc-status pending">⏳ Pending Review</div>
+                        <a href="#" class="btn btn-secondary btn-sm" style="opacity: 0.5; pointer-events: none;">Locked</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <h2 class="text-gradient" style="font-size: 1.5rem; margin-bottom: 0.5rem;">CineAR</h2>
+            <p>&copy; 2026 CineAR Research Project. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
