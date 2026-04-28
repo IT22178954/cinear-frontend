@@ -296,7 +296,44 @@ header {
     transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .nav-links.nav-active { right: 0; }
-  h1 { font-size: 3rem; }
+}
+
+@media (max-width: 768px) {
+  /* Typography Scaling */
+  h1 { font-size: 2.5rem !important; }
+  h2 { font-size: 1.8rem !important; }
+  h3 { font-size: 1.4rem !important; }
+  
+  /* Container & Spacing Defaults */
+  .container { width: 95%; }
+  section { padding: 3rem 0; }
+  
+  /* Panels and Cards */
+  .glass-panel {
+    padding: 1.5rem !important;
+    border-radius: 16px;
+  }
+  
+  /* Page Headers */
+  .page-header {
+    padding: 7rem 0 3rem !important;
+  }
+
+  /* Specific Component Overrides */
+  .workflow-visual {
+    flex-direction: column !important;
+    gap: 1rem !important;
+    padding: 2rem 1rem !important;
+  }
+  .workflow-step {
+    width: 100%;
+    margin-bottom: 1rem;
+  }
+  /* Rotate the arrow inside the workflow to point down on mobile */
+  .workflow-visual > div[style*="opacity: 0.5"] {
+    transform: rotate(90deg);
+    margin: 0.5rem 0;
+  }
 }
 
 footer {

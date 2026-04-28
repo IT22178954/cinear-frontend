@@ -67,6 +67,90 @@
             margin-bottom: 0.5rem;
             font-size: 1.2rem;
         }
+
+        /* Neon Button & Modal Styles */
+        .neon-btn {
+            background: transparent;
+            border: 1px solid #FF7A3D;
+            color: #FF7A3D;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(255,122,61,0.4), inset 0 0 10px rgba(255,122,61,0.2);
+            text-shadow: 0 0 5px rgba(255,122,61,0.5);
+            transition: all 0.3s ease;
+            animation: pulse-neon 2s infinite;
+            white-space: nowrap;
+        }
+        .neon-btn:hover {
+            background: #FF7A3D;
+            color: #000;
+            box-shadow: 0 0 30px rgba(255,122,61,0.8), inset 0 0 20px rgba(255,122,61,0.5);
+            transform: scale(1.05);
+        }
+        @keyframes pulse-neon {
+            0% { box-shadow: 0 0 15px rgba(255,122,61,0.4); }
+            50% { box-shadow: 0 0 25px rgba(255,122,61,0.8); }
+            100% { box-shadow: 0 0 15px rgba(255,122,61,0.4); }
+        }
+
+        .custom-modal {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+        .custom-modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .modal-content {
+            background: rgba(15, 20, 25, 0.95);
+            border: 1px solid var(--border-color);
+            width: 90%;
+            max-width: 900px;
+            max-height: 85vh;
+            overflow-y: auto;
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+            transform: translateY(50px) scale(0.95);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+        .custom-modal.active .modal-content {
+            transform: translateY(0) scale(1);
+        }
+        .modal-close {
+            position: absolute;
+            top: 20px; right: 20px;
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            border: none;
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex; justify-content: center; align-items: center;
+            transition: 0.3s;
+        }
+        .modal-close:hover { background: #FF7A3D; color: #000; transform: rotate(90deg); }
+        .modal-section-title {
+            color: #FF7A3D;
+            margin: 2rem 0 1rem;
+            font-size: 1.5rem;
+            border-bottom: 1px solid rgba(255,122,61,0.3);
+            padding-bottom: 0.5rem;
+        }
     </style>
 </head>
 <body>
@@ -96,8 +180,13 @@
 
     <!-- Page Header -->
     <div class="page-header container fade-up">
-        <h1 style="font-size: 5rem; margin-bottom: 1rem;">Research <span class="text-gradient">Domain.</span></h1>
-        <p style="max-width: 600px; font-size: 1.3rem;">Deconstructing previous limitations and forging the technological blueprint for modern AR cinematography.</p>
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2rem;">
+            <div>
+                <h1 style="font-size: 5rem; margin-bottom: 1rem;">Research <span class="text-gradient">Domain.</span></h1>
+                <p style="max-width: 600px; font-size: 1.3rem;">Deconstructing previous limitations and forging the technological blueprint for modern AR cinematography.</p>
+            </div>
+            <button onclick="document.getElementById('personal-domain-modal').classList.add('active')" class="neon-btn">IT22178954 Research Domain</button>
+        </div>
     </div>
 
     <!-- Domain Bento Grid -->
@@ -211,5 +300,86 @@
         </div>
     </footer>
 
+    <!-- Personal Domain Modal -->
+    <div id="personal-domain-modal" class="custom-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="document.getElementById('personal-domain-modal').classList.remove('active')">×</button>
+            
+            <h2 style="font-size: 3rem; margin-bottom: 1.5rem;">IT22178954 <span style="color:#FF7A3D;">Domain</span></h2>
+            <p style="font-size: 1.2rem; color: var(--text-secondary); line-height: 1.6;">Enhancing real-time mobile videography through AR-guided shot execution, transforming smartphones into intelligent, motion-aware cinematography assistants.</p>
+            
+            <h3 class="modal-section-title">🔷 Literature Survey</h3>
+            <p style="line-height: 1.6; color: var(--text-color);">Existing mobile video tools focus on recording and stabilization, with little support for framing, motion control, or cinematic composition. Although AR is widely used in gaming and visualization, it is rarely applied to guide camera movement or assist users during filming. Studies show novice creators struggle with shot consistency, smooth motion, and composition techniques.</p>
+
+            <h3 class="modal-section-title">🔷 Research Gap</h3>
+            <p style="margin-bottom: 1rem;">There is no unified system that combines:</p>
+            <ul style="margin: 0 0 1rem 2rem; color: var(--text-secondary); line-height: 1.6;">
+                <li>AR spatial tracking</li>
+                <li>Motion-aware feedback</li>
+                <li>Template-based shot execution</li>
+            </ul>
+            <p style="color: var(--text-color);">to guide users in real-time during recording.</p>
+
+            <h3 class="modal-section-title">🔷 Research Problem</h3>
+            <p style="line-height: 1.6; color: var(--text-color);">Non-expert mobile creators are unable to achieve cinematic results due to the lack of real-time guidance, structured shot workflows, and motion feedback systems in current camera applications.</p>
+
+            <h3 class="modal-section-title">🔷 Research Objectives</h3>
+            <ul style="margin-left: 1rem; color: var(--text-secondary); line-height: 1.8; list-style-type: none;">
+                <li><strong>🎬 Template-Based Execution:</strong> Guide users using predefined cinematic shot structures</li>
+                <li><strong>📐 Real-Time AR Guidance:</strong> Provide live overlays for framing, alignment, and motion</li>
+                <li><strong>📊 Motion Tracking & Feedback:</strong> Track camera movement and deliver instant corrections</li>
+                <li><strong>⭐ Performance Evaluation:</strong> Measure shot quality, stability, and retake count</li>
+                <li><strong>🎯 User Skill Development:</strong> Enable learning through guided execution and scoring</li>
+            </ul>
+
+            <h3 class="modal-section-title">🔷 Methodology Pipeline</h3>
+            <p style="margin-bottom: 1.5rem;">A real-time pipeline integrating AR tracking, motion sensing, and feedback-driven learning:</p>
+            
+            <div style="background: rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 12px; margin-bottom: 1rem; border-left: 4px solid #FF7A3D;">
+                <h4 style="color:#fff; margin-bottom: 0.5rem;">01 — Template Initialization</h4>
+                <p style="font-size:0.95rem; color:var(--text-secondary); margin:0;">Users select cinematic shot templates defining motion and framing constraints</p>
+            </div>
+            <div style="background: rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 12px; margin-bottom: 1rem; border-left: 4px solid #FF7A3D;">
+                <h4 style="color:#fff; margin-bottom: 0.5rem;">02 — AR Overlay Generation</h4>
+                <p style="font-size:0.95rem; color:var(--text-secondary); margin:0;">System renders real-time guides including grids, motion paths, and alignment cues</p>
+            </div>
+            <div style="background: rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 12px; margin-bottom: 1rem; border-left: 4px solid #FF7A3D;">
+                <h4 style="color:#fff; margin-bottom: 0.5rem;">03 — Guided Shot Execution</h4>
+                <p style="font-size:0.95rem; color:var(--text-secondary); margin:0;">Camera movement is tracked using ARKit & CoreMotion to ensure accurate motion</p>
+            </div>
+            <div style="background: rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; border-left: 4px solid #FF7A3D;">
+                <h4 style="color:#fff; margin-bottom: 0.5rem;">04 — Evaluation & Feedback</h4>
+                <p style="font-size:0.95rem; color:var(--text-secondary); margin:0;">Shots are analyzed and scored based on framing, stability, and execution quality</p>
+            </div>
+
+            <h3 class="modal-section-title">🔷 Tech Stack</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 3rem;">
+                <div style="padding: 1.2rem; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; background: rgba(0,0,0,0.3);">
+                    <div style="font-size: 1.2rem; margin-bottom: 0.5rem;">⚙️ Swift / SwiftUI</div>
+                    <span style="font-size:0.85rem; color:var(--text-secondary);">Core iOS application & UI</span>
+                </div>
+                <div style="padding: 1.2rem; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; background: rgba(0,0,0,0.3);">
+                    <div style="font-size: 1.2rem; margin-bottom: 0.5rem;">📍 ARKit</div>
+                    <span style="font-size:0.85rem; color:var(--text-secondary);">Spatial tracking & camera pose</span>
+                </div>
+                <div style="padding: 1.2rem; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; background: rgba(0,0,0,0.3);">
+                    <div style="font-size: 1.2rem; margin-bottom: 0.5rem;">📱 CoreMotion</div>
+                    <span style="font-size:0.85rem; color:var(--text-secondary);">Motion sensing (accel/gyro)</span>
+                </div>
+                <div style="padding: 1.2rem; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; background: rgba(0,0,0,0.3);">
+                    <div style="font-size: 1.2rem; margin-bottom: 0.5rem;">👁️ Vision Framework</div>
+                    <span style="font-size:0.85rem; color:var(--text-secondary);">Subject detection & alignment</span>
+                </div>
+                <div style="padding: 1.2rem; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; background: rgba(0,0,0,0.3);">
+                    <div style="font-size: 1.2rem; margin-bottom: 0.5rem;">🎥 AVFoundation</div>
+                    <span style="font-size:0.85rem; color:var(--text-secondary);">Video capture & composition</span>
+                </div>
+                <div style="padding: 1.2rem; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; background: rgba(0,0,0,0.3);">
+                    <div style="font-size: 1.2rem; margin-bottom: 0.5rem;">🧪 CoreImage</div>
+                    <span style="font-size:0.85rem; color:var(--text-secondary);">Image quality analysis</span>
+                </div>
+            </div>
+        </div>
+    </div>
 </body>
 </html>
